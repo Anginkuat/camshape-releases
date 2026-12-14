@@ -3,7 +3,7 @@ camshape End User License Agreement
 
 Version 1, December 2026. Applies to camshape 0.4.0 and later.
 
-This agreement is between you and [OWNER: your full legal name, or your business's name] ("we", "us"), who makes camshape. By installing or using camshape you agree to it. If you don't agree, don't install or use camshape.
+This agreement is between you and camshape LLC ("we", "us"), who makes camshape. By installing or using camshape you agree to it. If you don't agree, don't install or use camshape.
 
 In plain words: you may use camshape on your own computers, your files and your G-code are yours, camshape is offered as is, and you are responsible for checking every toolpath before you run it on a machine.
 
@@ -105,6 +105,6 @@ You can end this agreement at any time by uninstalling camshape. It ends by itse
 
 - Changes: we may update this agreement for new versions. The version that comes with the camshape you install is the one that applies to it.
 - Export: you agree to follow the export laws that apply to you.
-- Law: this agreement is governed by the laws of [STATE], United States, without regard to its conflict-of-law rules.
+- Law: this agreement is governed by the laws of the State of Utah, United States, without regard to its conflict-of-law rules.
 - Whole agreement: this agreement, and any Pro license terms you accept, are the whole agreement about camshape. If a court finds part of it unenforceable, the rest still applies.
 - Contact: support@camshape.app
