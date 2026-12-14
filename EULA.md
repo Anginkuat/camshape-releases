@@ -3,7 +3,7 @@ camshape End User License Agreement
 
 Version 1, December 2026. Applies to camshape 0.4.0 and later.
 
-This agreement is between you and camshape LLC ("we", "us"), who makes camshape. By installing or using camshape you agree to it. If you don't agree, don't install or use camshape.
+This agreement is between you and CAMSHAPE LLC ("we", "us"), who makes camshape. By installing or using camshape you agree to it. If you don't agree, don't install or use camshape.
 
 In plain words: you may use camshape on your own computers, your files and your G-code are yours, camshape is offered as is, and you are responsible for checking every toolpath before you run it on a machine.
 

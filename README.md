@@ -279,7 +279,7 @@ Known limits in 0.4.0:
 
 ## License
 
-camshape is free during early access. © 2026 camshape. All rights reserved.
+camshape is free during early access. © 2026 CAMSHAPE LLC. All rights reserved.
 
 Using camshape means you agree to its [license agreement](EULA.md), which includes important
 safety terms. camshape is built with open-source software, listed with its licenses in the
