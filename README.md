@@ -28,11 +28,13 @@ the machine. Your jobs stay on your own computer: there's no account to make.
 ## Early access and Pro
 
 - **Early access is free**, from December 22, 2026, with every update as it comes out.
-- **Pro goes on sale on January 12, 2027.** Beta testers get **Pro free, with every update, for
-  life**.
-- For **the first three months** Pro is on sale, there's a **discounted lifetime license** for
-  early adopters.
-- Once Pro is public, anyone can try it **free for one month**.
+- **Pro goes on sale on January 12, 2027.** Pro starts with a **free one-month trial**, then
+  bills **yearly** until you cancel.
+- **Early adopters:** from January 12 to April 12, 2027, Pro's first three months, a
+  **lifetime license is 50% off**.
+- **Beta testers** get **Pro free for life**, with every update, on up to **3 computers**. Beta
+  testers are invited by email. Want to be one? Email
+  [support@camshape.app](mailto:support@camshape.app) and tell us about your machine.
 
 <!-- Prices, and exactly what's in Pro, go here before Jan 12. -->
 
