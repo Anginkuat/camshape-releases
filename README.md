@@ -18,9 +18,9 @@ camshape is for people who want to make parts, not learn a CAM package. It expla
 decision in plain words, checks the job before you export it, and walks you through setting up
 the machine. Your jobs stay on your own computer: there's no account to make.
 
-> **Early access (0.4.0).** camshape is free while it's in early access. So far only its
-> **grblHAL router** output has run on a real machine (air cuts and a clean real cut). The Laguna
-> SmartShop, laser and other controller outputs haven't run on a machine yet.
+> **Early access (0.4.2).** camshape is free while it's in early access. Its **grblHAL router**,
+> **Laguna SmartShop** and **diode laser** outputs have run on real machines. The other
+> controller outputs haven't run on a machine yet.
 > **Always air cut a new job first** (see [Safety](#safety)).
 
 ---
@@ -28,15 +28,19 @@ the machine. Your jobs stay on your own computer: there's no account to make.
 ## Early access and Pro
 
 - **Early access is free**, from December 22, 2026, with every update as it comes out.
-- **Pro goes on sale on January 12, 2027.** Pro starts with a **free one-month trial**, then
-  bills **yearly** until you cancel.
+- **Pro goes on sale on January 12, 2027**, on up to **3 computers**:
+  - **Monthly:** $14.99 a month, after a **free one-month trial**. Cancel any time.
+  - **Yearly:** $129 a year, after a **free one-month trial**. Cancel any time.
+  - **Lifetime:** $399 once, with future Pro updates.
 - **Early adopters:** from January 12 to April 12, 2027, Pro's first three months, a
-  **lifetime license is 50% off**.
+  **lifetime license is 50% off** ($199).
 - **Beta testers** get **Pro free for life**, with every update, on up to **3 computers**. Beta
   testers are invited by email. Want to be one? Email
   [support@camshape.app](mailto:support@camshape.app) and tell us about your machine.
 
-<!-- Prices, and exactly what's in Pro, go here before Jan 12. -->
+Prices, refunds and terms: [camshape.app](https://camshape.app/#pricing).
+
+<!-- Exactly what's in Pro goes here before Jan 12. -->
 
 ---
 
@@ -60,12 +64,12 @@ sale), so your computer warns you the first time. Here's how to get past it.
 
 ### Windows
 
-1. Download `camshape_0.4.0_x64-setup.exe`.
+1. Download the file ending in `_x64-setup.exe`.
 2. Run it and accept the license agreement. If Windows says *"Windows protected your PC"*, click **More info**, then **Run anyway**.
 
 ### Mac (Apple Silicon and Intel)
 
-1. Download `camshape_0.4.0_universal.dmg`, open it, and drag **camshape** into
+1. Download the file ending in `_universal.dmg`, open it, and drag **camshape** into
    **Applications**.
 2. Open camshape once. macOS refuses and shows a message: close it.
 3. Go to **System Settings → Privacy & Security**, scroll down, and click **Open Anyway**.
@@ -114,6 +118,9 @@ off:
 - **Updates itself**: when a new version is ready, **Update ready** appears at the top.
 - **Report a problem** (the speech bubble at the top) saves a file you can send us.
 - A **crash screen** lets you save your project and report the problem, instead of a blank window.
+- **Laser:** automatic power, speed and passes, a safety check for each material, saved
+  settings, bridges, cleaner engraving, air assist, a framing file and a laser-off dry run (see
+  [Laser](#laser)).
 
 Earlier versions: see [CHANGELOG.md](CHANGELOG.md).
 
@@ -165,6 +172,17 @@ classical, cove, round nose). camshape can read a bit's shape from the maker's d
 Cut or score along lines, fill-engrave shapes, and engrave pictures. Power scales with speed
 (`M4`), so corners burn less where the laser slows down.
 
+- **Automatic power, speed and passes** from your laser (blue or infrared diode, CO2 or fiber, its
+  power, dot size and air assist), the material and its thickness.
+- **Pick the material** and camshape checks it's safe to laser: PVC, vinyl, ABS and fibreglass are
+  blocked, and it tells you what your laser can't do (clear acrylic on a diode, cutting metal).
+- **Save your settings** per material and thickness, straight from the power and speed grid, so
+  new cuts start with what worked.
+- **Bridges** hold parts in the sheet, outlines start at a corner, and holes are cut before parts.
+- **Cleaner engraving:** overscan, scan offset, crosshatch, and an outline round the fill.
+- **Air assist** switched by the program (M7/M8), fire-risk warnings, a framing file to check where
+  the job lands, and a laser-off dry run.
+
 ### Watch it before you cut it
 
 ![Simulation: the bit cutting the stock partway through the job](images/simulate.jpg)
@@ -202,7 +220,7 @@ sheet** prints the same information on one page.
   camshape corrects for it.
 - **Top speed test** and **Acceleration test** (grblHAL routers): run an axis in the air, faster
   and faster, to find how fast your machine can safely go without skipping steps.
-- **Power and speed grid** and **Kerf test** for the laser.
+- **Power and speed grid**, **Kerf test** and **Scan offset test** for the laser.
 
 You can also paste your controller's `$$` settings (from gSender, UGS or ioSender) into
 **Machines…**, so camshape knows its real speeds, acceleration and travel.
@@ -216,8 +234,8 @@ You can also paste your controller's `$$` settings (from gSender, UGS or ioSende
 | Machine | Output | Run on a real machine? |
 |---|---|---|
 | **grblHAL routers** | mm, `.nc` files, arcs (`G2`/`G3`), tool changes with `T# M6` or a pause, optional touch-plate probing | **Yes:** air cuts and a clean real cut |
-| **Laguna SmartShop BR-ATC** (automatic tool changer) | inch `.prg` files, matching Vectric's *Laguna SmartShop BR ATC (inch)* post line for line | Not yet |
-| **grblHAL diode lasers** | mm, `M4` dynamic power, no Z moves (turn on laser mode, `$32=1`) | Not yet |
+| **Laguna SmartShop BR-ATC** (automatic tool changer) | inch `.prg` files, matching Vectric's *Laguna SmartShop BR ATC (inch)* post line for line | **Yes:** an air cut and a real cut |
+| **grblHAL diode lasers** | mm, `M4` dynamic power, no Z moves (turn on laser mode, `$32=1`) | **Yes** |
 | **Other router controllers:** grbl 1.1, FluidNC, Carbide Motion (Shapeoko, Nomad), Mach3/Mach4 (`.tap`), LinuxCNC (`.ngc`), Masso, Onefinity/Buildbotics | Under **Machines… → Post processor**. Checked against each maker's documentation. | Not yet |
 
 If you run one of the "Not yet" outputs, air cut it first and please tell us how it went at
@@ -269,9 +287,9 @@ sends anything by itself.
 The file holds the app's version, the kind of computer and the last few errors, which can name a
 file, part or tool. Your job goes in only if you tick the box. Your Onshape keys and links never do.
 
-Known limits in 0.4.0:
+Known limits in 0.4:
 
-- Only the grblHAL router output has run on a real machine (see [Supported machines](#supported-machines)).
+- The other router controllers haven't run on a real machine yet (see [Supported machines](#supported-machines)).
 - The installers aren't code-signed yet, so Windows and macOS warn you the first time.
 - camshape makes G-code files; it doesn't stream them to the machine. Use your usual sender.
 

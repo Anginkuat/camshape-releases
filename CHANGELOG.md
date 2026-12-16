@@ -1,6 +1,6 @@
 # camshape changelog
 
-The newest version is at the top. 0.4.0 is in the [README](README.md#whats-new-in-04).
+The newest version is at the top. 0.4 is in the [README](README.md#whats-new-in-04).
 
 ## 0.3.2 (December 11, 2026)
 
