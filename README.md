@@ -10,7 +10,6 @@ machine can run.
 [Website](https://camshape.app) ·
 [Instagram](https://www.instagram.com/camshape.app/) ·
 Questions and bug reports: [support@camshape.app](mailto:support@camshape.app)
-<!-- Add the Discord invite here once the server opens (Dec 19). -->
 
 ![camshape with the sample part: toolpaths for holes, pockets and the cut-out](images/main.jpg)
 
