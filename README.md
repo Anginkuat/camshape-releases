@@ -17,8 +17,8 @@ camshape is for people who want to make parts, not learn a CAM package. It expla
 decision in plain words, checks the job before you export it, and walks you through setting up
 the machine. Your jobs stay on your own computer: there's no account to make.
 
-> **Early access (0.4.2).** camshape is free while it's in early access. Its **grblHAL router**,
-> **Laguna SmartShop** and **diode laser** outputs have run on real machines. The other
+> **Early access (0.4.4).** camshape is free while it's in early access. Its **grblHAL** and
+> **grbl 1.1 router**, **Laguna SmartShop** and **diode laser** outputs have run on real machines. The other
 > controller outputs haven't run on a machine yet.
 > **Always air cut a new job first** (see [Safety](#safety)).
 
@@ -39,7 +39,10 @@ the machine. Your jobs stay on your own computer: there's no account to make.
 
 Prices, refunds and terms: [camshape.app](https://camshape.app/#pricing).
 
-<!-- Exactly what's in Pro goes here before Jan 12. -->
+**What needs Pro:** exporting G-code from a job that uses adaptive clearing, 3D carving, V-carving with
+an end mill clearing the floor, inlays, form carving, nesting, two-sided jobs, or automatic tool
+changes (jobs with 2 or more bits). You can still open, change, simulate and save those jobs without
+it, and safety checks never need Pro. Pro needs the internet now and then to check the license.
 
 ---
 
@@ -95,13 +98,14 @@ signature checks out. You can turn this off, or check by hand, under **Settings 
 ## Internet use, and working offline
 
 camshape works without the internet. Your jobs, parts and settings stay on your computer, and it
-never sends a job anywhere by itself. It only goes online for two things, and you can turn both
-off:
+never sends a job anywhere by itself. It only goes online for these things, and you can avoid
+each one:
 
 | What | When it goes online | To stay fully offline | What you give up |
 |---|---|---|---|
 | **Update check** | Each time camshape starts, it asks GitHub for the latest version number. Nothing about your jobs is sent; GitHub sees your internet address, as with any website. | **Settings → Updates**, untick **Look for updates when camshape starts**. | You won't hear about new versions or fixes. Download them yourself from the [Releases](https://github.com/Anginkuat/camshape-releases/releases/latest) page. |
 | **Onshape import** | Only when you click **From Onshape…** or **Refresh from Onshape**. It talks only to Onshape, using your own API key. | Don't use **From Onshape…**. | No live link to Onshape. Export a STEP file from Onshape and open that instead. |
+| **Pro license check** (from 0.4.5) | Only if you turn on Pro or ask for a lost key. It sends your license key, a random number made for this computer, and whether it's a Mac or Windows PC; for a lost key, the email address you type. | Use the free version. Pro also works offline between checks, for up to 30 days (up to a year with lifetime, once you've had it for 30 days). | Exporting jobs that use Pro features. |
 
 **Report a problem** saves a file on your computer; it doesn't send anything.
 
@@ -139,7 +143,8 @@ Earlier versions: see [CHANGELOG.md](CHANGELOG.md).
    stock down.
 4. **Simulate.** Watch the bit carve the stock, at real speed or up to 1000× faster, with a run
    time worked out from your machine's own speed and acceleration settings.
-5. **Export G-code.** If anything is unsafe, camshape blocks the export and tells you why.
+5. **Export G-code.** camshape checks the job and blocks the problems it can detect, with the reason.
+   It can't catch everything, so check the simulation and air cut a new job first.
 
 ![Your job plan: every operation with a plain-English reason](images/plan.jpg)
 
@@ -196,8 +201,9 @@ or camshape's original controls under **Settings** (the gear at the top).
 
 ### Safety checks
 
-- **Export is blocked** if a cut would go into the finished part, too deep into the spoilboard,
-  or if two tools share a tool number.
+- **Export is blocked** if a profile, pocket, drill or 3D cut would go into the finished part (this
+  needs a 3D model), if a cut goes too deep into the spoilboard, or if two tools share a tool number.
+  If you chose to cut inside the part, or flipped an outline, a cut into the part gives a warning instead.
 - **Warnings** for speeds and feeds outside your machine's limits must be ticked off before you
   can export.
 - Speeds and feeds are suggested for each tool, material and machine, and the **How did it
@@ -218,7 +224,7 @@ sheet** prints the same information on one page.
 - **Bit width test** and **Size check (X and Y)**: cut a slot and a square, measure them, and
   camshape corrects for it.
 - **Top speed test** and **Acceleration test** (grblHAL routers): run an axis in the air, faster
-  and faster, to find how fast your machine can safely go without skipping steps.
+  and faster, to find how fast your machine goes before it skips steps.
 - **Power and speed grid**, **Kerf test** and **Scan offset test** for the laser.
 
 You can also paste your controller's `$$` settings (from gSender, UGS or ioSender) into
@@ -235,7 +241,8 @@ You can also paste your controller's `$$` settings (from gSender, UGS or ioSende
 | **grblHAL routers** | mm, `.nc` files, arcs (`G2`/`G3`), tool changes with `T# M6` or a pause, optional touch-plate probing | **Yes:** air cuts and a clean real cut |
 | **Laguna SmartShop BR-ATC** (automatic tool changer) | inch `.prg` files, matching Vectric's *Laguna SmartShop BR ATC (inch)* post line for line | **Yes:** an air cut and a real cut |
 | **grblHAL diode lasers** | mm, `M4` dynamic power, no Z moves (turn on laser mode, `$32=1`) | **Yes** |
-| **Other router controllers:** grbl 1.1, FluidNC, Carbide Motion (Shapeoko, Nomad), Mach3/Mach4 (`.tap`), LinuxCNC (`.ngc`), Masso, Onefinity/Buildbotics | Under **Machines… → Post processor**. Checked against each maker's documentation. | Not yet |
+| **grbl 1.1 routers** (3018 machines, older Shapeoko and X-Carve) | mm, `.nc` files, with a pause to change bits by hand | **Yes:** an air cut and a clean real cut on a FoxAlien 3020 |
+| **Other router controllers:** FluidNC, Carbide Motion (Shapeoko, Nomad), Mach3/Mach4 (`.tap`), LinuxCNC (`.ngc`), Masso, Onefinity/Buildbotics | Under **Machines… → Post processor**. Checked against each maker's documentation. | Not yet |
 
 If you run one of the "Not yet" outputs, air cut it first and please tell us how it went at
 [support@camshape.app](mailto:support@camshape.app). It's the most useful thing an early tester
@@ -283,8 +290,9 @@ Click **Report a problem** (the speech bubble at the top of camshape), say what 
 save the file. Email it to [support@camshape.app](mailto:support@camshape.app). camshape never
 sends anything by itself.
 
-The file holds the app's version, the kind of computer and the last few errors, which can name a
-file, part or tool. Your job goes in only if you tick the box. Your Onshape keys and links never do.
+The file holds the app's version, the kind of computer, the last few errors (which can name a file,
+part or tool) and a short summary of your job, such as its operation types and kind of machine. The
+job itself goes in only if you tick the box. Your Onshape keys and links never do.
 
 Known limits in 0.4:
 
