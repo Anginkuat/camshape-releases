@@ -1,9 +1,11 @@
 camshape End User License Agreement
 ===================================
 
-Version 1, December 2026. Applies to camshape 0.4.0 and later.
+Version 2, December 2026. Applies to camshape 0.4.5 and later.
 
 This agreement is between you and CAMSHAPE LLC ("we", "us"), who makes camshape. By installing or using camshape you agree to it. If you don't agree, don't install or use camshape.
+
+camshape isn't meant for children under 13. If you're not old enough to make a contract where you live, a parent or guardian must agree to this for you.
 
 In plain words: you may use camshape on your own computers, your files and your G-code are yours, camshape is offered as is, and you are responsible for checking every toolpath before you run it on a machine.
 
@@ -19,9 +21,9 @@ camshape is licensed to you, not sold. We and our licensors keep all rights not 
 2. Early access, Pro and updates
 --------------------------------
 
-During early access, camshape is free. Early access versions are unfinished, may change or stop working, and may lose features from one version to the next.
+camshape has a free version. Until January 12, 2027, during early access, the Pro features are free too. Early access versions are unfinished, may change or stop working, and may lose features from one version to the next.
 
-When Pro goes on sale, some features may need a paid license. The terms of a Pro license, including any offer made to early access testers, are the ones given to you when you buy or claim that license.
+From January 12, 2027, exporting G-code from a job that uses Pro features needs a camshape Pro license. A Pro license is for one person, on up to 3 computers they own or control, and needs the internet now and then to check it. Buying Pro is covered by the camshape terms of sale at camshape.app/terms (the "terms of sale"). If they and this agreement conflict about a purchase, the terms of sale win. Safety checks never need Pro.
 
 camshape can check for updates and install them when you agree. You can turn the automatic check off in Settings. We may stop offering updates for an old version.
 
@@ -50,9 +52,10 @@ Your projects, drawings, models, tool lists and the G-code camshape makes are yo
 camshape works with no internet connection. It goes online only to:
 
 - check for updates on GitHub, which you can turn off in Settings;
-- import from Onshape, only when you ask it to, using the Onshape keys you give it.
+- import from Onshape, only when you ask it to, using the Onshape keys you give it;
+- turn on, check and manage a camshape Pro license, if you have one. This sends our license server your license key, a random number made for this computer, and whether it's a Mac or a Windows PC. If you ask for a lost key, it sends the email address you type.
 
-Those services have their own terms and privacy policies. camshape does not send us usage data, crash reports or your files.
+GitHub and Onshape have their own terms and privacy policies. Ours is at camshape.app/privacy. camshape never sends us your files, crash reports or how you use its features.
 
 
 6. Safety: read this
@@ -67,7 +70,7 @@ camshape makes toolpaths and G-code from your settings, and both can be wrong: a
 - run it in the air or at reduced speed first when you are unsure;
 - stay with the machine, wear protection, and know where the emergency stop is.
 
-You are responsible for every program you run and for your machine's safe setup and use. Only the grblHAL router output has run on a real machine so far; the other outputs are untested.
+You are responsible for every program you run and for your machine's safe setup and use. Some outputs have run on only a few machines, and some have never run on a real machine: camshape.app lists which. A good result on one machine doesn't mean a program is right for yours.
 
 
 7. Third-party software
@@ -75,21 +78,23 @@ You are responsible for every program you run and for your machine's safe setup 
 
 camshape includes open-source software owned by others, listed with its licenses in THIRD-PARTY-NOTICES.md, which comes with camshape and is shown in Settings. That software is under its own license, not this one. Nothing in this agreement limits your rights under those licenses.
 
-In particular, camshape uses occt-import-js and Open CASCADE Technology under the GNU Lesser General Public License 2.1. You may change those libraries, use your changed versions with camshape, and reverse engineer camshape as far as needed to debug such changes.
+In particular, camshape uses occt-import-js and Open CASCADE Technology under the GNU Lesser General Public License 2.1. You may change those libraries, use your changed versions with camshape, and reverse engineer camshape as far as needed to debug such changes. You may also modify camshape for your own use as far as needed to do this, whatever section 3 says.
 
 
 8. No warranty
 --------------
 
-camshape is provided "as is" and "as available", with all faults. To the fullest extent the law allows, we disclaim all warranties, spoken or written, express or implied, including any warranty that camshape is fit for a particular purpose, merchantable, accurate, safe, free of errors, or that it won't infringe anyone's rights.
+CAMSHAPE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITH ALL FAULTS. TO THE FULLEST EXTENT THE LAW ALLOWS, WE DISCLAIM ALL WARRANTIES, SPOKEN OR WRITTEN, EXPRESS OR IMPLIED, INCLUDING ANY WARRANTY THAT CAMSHAPE IS FIT FOR A PARTICULAR PURPOSE, MERCHANTABLE, ACCURATE, SAFE, FREE OF ERRORS, OR THAT IT WON'T INFRINGE ANYONE'S RIGHTS.
+
+In plain words: we don't promise that camshape, or the G-code it makes, is right or safe for your job. The refund policy at camshape.app/refunds still applies to anything you buy.
 
 
 9. Limit of liability
 ---------------------
 
-To the fullest extent the law allows, we are not liable for any indirect, incidental, special, consequential or punitive damages, or for lost profits, lost data, damaged tools, stock or machines, or injury, that come from using or not being able to use camshape, even if we were told they could happen.
+TO THE FULLEST EXTENT THE LAW ALLOWS, WE ARE NOT LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, OR FOR LOST PROFITS, LOST DATA, DAMAGED TOOLS, STOCK OR MACHINES, OR INJURY, THAT COME FROM USING OR NOT BEING ABLE TO USE CAMSHAPE, EVEN IF WE WERE TOLD THEY COULD HAPPEN.
 
-Our total liability for anything to do with camshape is limited to the greater of the amount you paid us for camshape in the 12 months before the claim, or US $50.
+OUR TOTAL LIABILITY FOR ANYTHING TO DO WITH CAMSHAPE IS LIMITED TO THE GREATER OF THE AMOUNT YOU PAID FOR CAMSHAPE, TO US OR TO PADDLE (WHO SELL IT FOR US), IN THE 12 MONTHS BEFORE THE CLAIM, OR US $50.
 
 Some places don't allow some of these limits. Where they don't, the limits apply as far as the law allows.
 
@@ -97,7 +102,7 @@ Some places don't allow some of these limits. Where they don't, the limits apply
 10. Ending this agreement
 -------------------------
 
-You can end this agreement at any time by uninstalling camshape. It ends by itself if you break it. When it ends, stop using camshape and delete your copies. Sections 4, 6, 8, 9 and 11 keep applying after it ends.
+You can end this agreement at any time by uninstalling camshape. If you seriously break it, we may end it. If what went wrong can be put right, we'll first email you, if we have your address, and give you 14 days to do that. When it ends, stop using camshape and delete your copies. Your files stay yours. Sections 4, 6, 7, 8, 9 and 11 keep applying after it ends.
 
 
 11. General
@@ -105,6 +110,6 @@ You can end this agreement at any time by uninstalling camshape. It ends by itse
 
 - Changes: we may update this agreement for new versions. The version that comes with the camshape you install is the one that applies to it.
 - Export: you agree to follow the export laws that apply to you.
-- Law: this agreement is governed by the laws of the State of Utah, United States, without regard to its conflict-of-law rules.
-- Whole agreement: this agreement, and any Pro license terms you accept, are the whole agreement about camshape. If a court finds part of it unenforceable, the rest still applies.
+- Law: this agreement is governed by the laws of the State of Utah, United States, without regard to its conflict-of-law rules. Nothing in it takes away consumer rights that the law where you live gives you and that can't be given up.
+- Whole agreement: this agreement and, if you buy Pro, the terms of sale and the refund policy are the whole agreement about camshape. If a court finds part of it unenforceable, the rest still applies.
 - Contact: support@camshape.app

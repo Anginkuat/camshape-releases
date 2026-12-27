@@ -2,9 +2,9 @@
 
 # camshape
 
-**Simple, beginner-friendly CAM for CNC routers and diode lasers.** Open a part from Onshape or a
-STEP, STL, DXF or SVG file, press **✨ Shape it**, watch the simulation, and export G-code your
-machine can run.
+**Simple, beginner-friendly CAM for CNC routers and lasers.** Open a part from Onshape or a
+STEP, STL, 3MF, DXF or SVG file, press **✨ Shape it**, watch the simulation, and export G-code
+your machine can run.
 
 [**Download**](https://github.com/Anginkuat/camshape-releases/releases/latest) ·
 [Website](https://camshape.app) ·
@@ -17,7 +17,7 @@ camshape is for people who want to make parts, not learn a CAM package. It expla
 decision in plain words, checks the job before you export it, and walks you through setting up
 the machine. Your jobs stay on your own computer: there's no account to make.
 
-> **Early access (0.4.4).** camshape is free while it's in early access. Its **grblHAL** and
+> **Early access (0.4.5).** camshape is free while it's in early access. Its **grblHAL** and
 > **grbl 1.1 router**, **Laguna SmartShop** and **diode laser** outputs have run on real machines. The other
 > controller outputs haven't run on a machine yet.
 > **Always air cut a new job first** (see [Safety](#safety)).
@@ -105,27 +105,30 @@ each one:
 |---|---|---|---|
 | **Update check** | Each time camshape starts, it asks GitHub for the latest version number. Nothing about your jobs is sent; GitHub sees your internet address, as with any website. | **Settings → Updates**, untick **Look for updates when camshape starts**. | You won't hear about new versions or fixes. Download them yourself from the [Releases](https://github.com/Anginkuat/camshape-releases/releases/latest) page. |
 | **Onshape import** | Only when you click **From Onshape…** or **Refresh from Onshape**. It talks only to Onshape, using your own API key. | Don't use **From Onshape…**. | No live link to Onshape. Export a STEP file from Onshape and open that instead. |
-| **Pro license check** (from 0.4.5) | Only if you turn on Pro or ask for a lost key. It sends your license key, a random number made for this computer, and whether it's a Mac or Windows PC; for a lost key, the email address you type. | Use the free version. Pro also works offline between checks, for up to 30 days (up to a year with lifetime, once you've had it for 30 days). | Exporting jobs that use Pro features. |
+| **Pro license check** | Only if you turn on Pro, or ask for a lost key or the billing link. It sends your license key, a random number made for this computer, and whether it's a Mac or Windows PC; for a lost key, the email address you type. | Use the free version. Pro also works offline between checks, for up to 30 days (up to 90 days with lifetime, once that computer has been on your license for 30 days). | Exporting jobs that use Pro features. |
 
 **Report a problem** saves a file on your computer; it doesn't send anything.
 
 ---
 
-## What's new in 0.4
+## What's new in 0.4.5
 
-- **A new look**, light or dark. The earlier blue one is still there: **Settings → Appearance →
-  Classic**.
-- **✨ Shape it** is the new name of Make it, now the main button at the top of Operations.
-- **Choosing outlines is its own step**: the selected ones stand out, and the stock gets out of
-  the way while you click.
-- **Updates itself**: when a new version is ready, **Update ready** appears at the top.
-- **Report a problem** (the speech bubble at the top) saves a file you can send us.
-- A **crash screen** lets you save your project and report the problem, instead of a blank window.
-- **Laser:** automatic power, speed and passes, a safety check for each material, saved
-  settings, bridges, cleaner engraving, air assist, a framing file and a laser-off dry run (see
-  [Laser](#laser)).
+If you cut 3D jobs, please update, then **export them again** before you cut: programs saved from
+0.4.4 still have the old problems.
 
-Earlier versions: see [CHANGELOG.md](CHANGELOG.md).
+- **Safer 3D cuts:** a 3D finish with no roughing before it no longer moves into solid stock at full
+  speed, and 3D cuts leave the tabs that hold your part.
+- **How close to your model** shows how far the finished cut will be from your part, and tells you if
+  a smaller ball end mill would get noticeably closer.
+- **3MF files** open, and rough STL files are tidied up.
+- **More kinds of laser:** blue diode, infrared diode, CO2 and fiber, run by grblHAL or grbl 1.1.
+- **Pieces too close together for the bit**, like letters, stay joined instead of being cut into, and
+  a warning says which bit would fit.
+- **License keys** for camshape Pro go under **Settings → License**. Everything stays free until
+  January 12, 2027.
+
+All the changes, and earlier versions: [CHANGELOG.md](CHANGELOG.md). What still needs work:
+[known issues](https://camshape.app/known-issues/).
 
 ---
 
@@ -133,7 +136,7 @@ Earlier versions: see [CHANGELOG.md](CHANGELOG.md).
 
 ### From part to G-code in a few clicks
 
-1. **Open a part.** STEP, STL, DXF or SVG, or paste an Onshape Part Studio link. camshape works
+1. **Open a part.** STEP, STL, 3MF, DXF or SVG, or paste an Onshape Part Studio link. camshape works
    out which face goes down on the bed, and every flat face of a 3D part becomes an outline you
    can click.
 2. **Set up the stock.** Machine, material, stock size, where the part sits in it, and where
@@ -160,7 +163,7 @@ Earlier versions: see [CHANGELOG.md](CHANGELOG.md).
 | **V-carve** | Lettering and shapes: one V-groove along a line (Outline), or the whole shape carved with sharp corners (Fill). |
 | **Form carve** | Carving with any bit shape: a groove along a line or a set distance in from it (a round channel, or an ogee groove on a cabinet door), shaping a part's edge like a router table, or filling lettering with a round nose bit. A side view shows the cut your bit makes. |
 | **V-bit inlay** | A matching pocket and plug that fit together. |
-| **3D rough / finish** | Shaped surfaces, roughed with an end mill and finished with a ball-nose bit in parallel lines, waterline loops round steep walls, or both. |
+| **3D rough / finish** | Shaped surfaces, roughed with an end mill and finished with a ball-nose bit in parallel lines, waterline loops round steep walls, or both. Shows how close the finished cut will be to your model. |
 
 You can also cut **two-sided** jobs (with dowel holes to line the sides up), **nest** several
 copies on a sheet, place tabs by clicking, probe Z with a **touch plate**, and split
@@ -178,8 +181,9 @@ Cut or score along lines, fill-engrave shapes, and engrave pictures. Power scale
 
 - **Automatic power, speed and passes** from your laser (blue or infrared diode, CO2 or fiber, its
   power, dot size and air assist), the material and its thickness.
-- **Pick the material** and camshape checks it's safe to laser: PVC, vinyl, ABS and fibreglass are
-  blocked, and it tells you what your laser can't do (clear acrylic on a diode, cutting metal).
+- **Pick the material** and camshape blocks the ones it knows are dangerous to laser, such as PVC,
+  vinyl, ABS and fibreglass. It only knows what you pick, so be sure what yours is. It also tells you
+  what your laser can't do (clear acrylic on a diode, cutting metal).
 - **Save your settings** per material and thickness, straight from the power and speed grid, so
   new cuts start with what worked.
 - **Bridges** hold parts in the sheet, outlines start at a corner, and holes are cut before parts.
@@ -240,11 +244,15 @@ You can also paste your controller's `$$` settings (from gSender, UGS or ioSende
 |---|---|---|
 | **grblHAL routers** | mm, `.nc` files, arcs (`G2`/`G3`), tool changes with `T# M6` or a pause, optional touch-plate probing | **Yes:** air cuts and a clean real cut |
 | **Laguna SmartShop BR-ATC** (automatic tool changer) | inch `.prg` files, matching Vectric's *Laguna SmartShop BR ATC (inch)* post line for line | **Yes:** an air cut and a real cut |
-| **grblHAL diode lasers** | mm, `M4` dynamic power, no Z moves (turn on laser mode, `$32=1`) | **Yes** |
+| **Lasers on grblHAL:** blue and infrared diode, CO2 and fiber | mm, `M4` dynamic power, no Z moves (turn on laser mode, `$32=1`) | **Yes** on a diode laser. Not yet on CO2 or fiber |
+| **Lasers on grbl 1.1** | The same, but it can't switch air assist with `M7` | Not yet |
 | **grbl 1.1 routers** (3018 machines, older Shapeoko and X-Carve) | mm, `.nc` files, with a pause to change bits by hand | **Yes:** an air cut and a clean real cut on a FoxAlien 3020 |
 | **Other router controllers:** FluidNC, Carbide Motion (Shapeoko, Nomad), Mach3/Mach4 (`.tap`), LinuxCNC (`.ngc`), Masso, Onefinity/Buildbotics | Under **Machines… → Post processor**. Checked against each maker's documentation. | Not yet |
 
-If you run one of the "Not yet" outputs, air cut it first and please tell us how it went at
+Lasers with other controllers, such as Ruida cabinet lasers and most galvo fiber markers, can't use
+camshape's files.
+
+If you run one of the "Not yet" outputs, air cut it first (on a laser, use Dry run) and please tell us how it went at
 [support@camshape.app](mailto:support@camshape.app). It's the most useful thing an early tester
 can do.
 
@@ -294,9 +302,12 @@ The file holds the app's version, the kind of computer, the last few errors (whi
 part or tool) and a short summary of your job, such as its operation types and kind of machine. The
 job itself goes in only if you tick the box. Your Onshape keys and links never do.
 
-Known limits in 0.4:
+Known limits in 0.4.5 (the full list, with workarounds, is on the
+[known issues](https://camshape.app/known-issues/) page):
 
-- The other router controllers haven't run on a real machine yet (see [Supported machines](#supported-machines)).
+- The other router controllers, CO2 and fiber lasers, and lasers on grbl 1.1 haven't run on a real
+  machine yet (see [Supported machines](#supported-machines)).
+- A 3D finish with no roughing before it cuts the whole depth in one go. Add a 3D rough first.
 - The installers aren't code-signed yet, so Windows and macOS warn you the first time.
 - camshape makes G-code files; it doesn't stream them to the machine. Use your usual sender.
 

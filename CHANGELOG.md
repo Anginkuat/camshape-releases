@@ -3,6 +3,31 @@
 The newest version is at the top. Full notes are on the
 [Releases](https://github.com/Anginkuat/camshape-releases/releases) page.
 
+## 0.4.5 (December 27, 2026)
+
+If you cut 3D jobs, please update, then export them again before you cut: programs saved from 0.4.4
+still have the problems below. Air cut every new job first.
+
+- **Safety, 3D cuts:** a 3D finish with no roughing before it could move into solid stock at full speed,
+  and 3D cuts could cut away the tabs that hold your part. Both are fixed. The finish still cuts the
+  whole depth in one go, so add a 3D rough first.
+- **Safety, names:** some letters in names, like × or Ä, could act as commands on grblHAL. Names are now
+  written into programs in plain letters.
+- **Pieces too close together for the bit** stay joined instead of being cut into, and a warning says
+  which ones and what size of bit would fit.
+- **How close to your model** (new) shows how far the finished cut will be from your part, on average and
+  over 95% of the surface. A warning says when a smaller ball end mill would get noticeably closer.
+- **3MF files** open. Rough STL files are tidied up, and parts drawn slightly out of level are turned to
+  sit flat.
+- **More kinds of laser:** blue diode, infrared diode, CO2 and fiber, run by grblHAL or grbl 1.1. CO2,
+  fiber and grbl 1.1 lasers haven't been tested on a real machine yet.
+- **Damaged project files:** unsafe heights are corrected, and the freezes we found are fixed.
+- **Speed and acceleration tests** run on the newest grblHAL. Save them again if yours are older.
+- **camshape Pro:** license keys go under Settings, License. Everything stays free until January 12, 2027.
+  Until then, a note tells you when a job will need Pro to export.
+- **The license agreement** is now version 2. Read it here in [EULA.md](EULA.md), or in camshape under
+  Settings, About.
+
 ## 0.4.4 (December 22, 2026)
 
 There was no public 0.4.3. Some changes affect the programs camshape makes, 3D cuts most of all, so
