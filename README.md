@@ -17,7 +17,7 @@ camshape is for people who want to make parts, not learn a CAM package. It expla
 decision in plain words, checks the job before you export it, and walks you through setting up
 the machine. Your jobs stay on your own computer: there's no account to make.
 
-> **Early access (0.4.5).** camshape is free while it's in early access. Its **grblHAL** and
+> **Early access (0.4.6).** camshape is free while it's in early access. Its **grblHAL** and
 > **grbl 1.1 router**, **Laguna SmartShop** and **diode laser** outputs have run on real machines. The other
 > controller outputs haven't run on a machine yet.
 > **Always air cut a new job first** (see [Safety](#safety)).
@@ -111,21 +111,16 @@ each one:
 
 ---
 
-## What's new in 0.4.5
+## What's new in 0.4.6
 
-If you cut 3D jobs, please update, then **export them again** before you cut: programs saved from
-0.4.4 still have the old problems.
+- **3MF files from Onshape** open. 0.4.5 said they were damaged when they weren't.
+- **Your open job and license** are saved to files on your computer right away, so a crash is much less
+  likely to lose them.
+- **camshape asks first** before it starts a new project, removes a machine or turns off Pro.
+- **A clearer 3D view:** a solid part with crisp edges, a faint box for the stock, and red toolpaths.
 
-- **Safer 3D cuts:** a 3D finish with no roughing before it no longer moves into solid stock at full
-  speed, and 3D cuts leave the tabs that hold your part.
-- **How close to your model** shows how far the finished cut will be from your part, and tells you if
-  a smaller ball end mill would get noticeably closer.
-- **3MF files** open, and rough STL files are tidied up.
-- **More kinds of laser:** blue diode, infrared diode, CO2 and fiber, run by grblHAL or grbl 1.1.
-- **Pieces too close together for the bit**, like letters, stay joined instead of being cut into, and
-  a warning says which bit would fit.
-- **License keys** for camshape Pro go under **Settings → License**. Everything stays free until
-  January 12, 2027.
+Updating from 0.4.4 or older? If you cut 3D jobs, **export them again** before you cut: programs saved
+from those versions can move into solid stock at full speed, or cut away the tabs that hold your part.
 
 All the changes, and earlier versions: [CHANGELOG.md](CHANGELOG.md). What still needs work:
 [known issues](https://camshape.app/known-issues/).
@@ -302,7 +297,7 @@ The file holds the app's version, the kind of computer, the last few errors (whi
 part or tool) and a short summary of your job, such as its operation types and kind of machine. The
 job itself goes in only if you tick the box. Your Onshape keys and links never do.
 
-Known limits in 0.4.5 (the full list, with workarounds, is on the
+Known limits in 0.4.6 (the full list, with workarounds, is on the
 [known issues](https://camshape.app/known-issues/) page):
 
 - The other router controllers, CO2 and fiber lasers, and lasers on grbl 1.1 haven't run on a real

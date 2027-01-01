@@ -3,6 +3,21 @@
 The newest version is at the top. Full notes are on the
 [Releases](https://github.com/Anginkuat/camshape-releases/releases) page.
 
+## 0.4.6 (January 1, 2027)
+
+Cuts are made the same way as in 0.4.5, so jobs you exported from it are fine. Updating from 0.4.4 or
+older? Export your 3D jobs again before you cut them (see 0.4.5 below).
+
+- **3MF files from Onshape** open. 0.4.5 said they were damaged when they weren't.
+- **Your open job and license** are saved to files on your computer right away, so a crash is much less
+  likely to lose them. Very big jobs are kept too, and camshape says so if it can't save something.
+- **Questions before you lose something:** camshape asks before it starts a new project, removes a machine
+  or turns off Pro. 0.4.5 was meant to ask, but the question never showed and it went ahead.
+- **A clearer 3D view:** a solid part with crisp edges, a faint box for the stock, red toolpaths and blue
+  picked outlines. While the simulation runs, the stock is solid. The Classic style keeps its own colors.
+- **Going back to 0.4.5?** Save your project and turn off Pro first, under Settings, License. 0.4.5 starts
+  without your open job and with Pro off.
+
 ## 0.4.5 (December 27, 2026)
 
 If you cut 3D jobs, please update, then export them again before you cut: programs saved from 0.4.4
